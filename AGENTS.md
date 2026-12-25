@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Use TanStack Start with the existing file-based router; keep shared navigation and footer in the root layout to maintain a consistent identity.
+- Keep media on Lovable Assets and import the returned JSON pointers; this keeps the repository lightweight.
