@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowRight, Heart, HandHeart, Soup, Hospital, Users, Play, Church, Wheat, PackageCheck, MessageCircle } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Heart, HandHeart, Soup, Hospital, Users, Play, Church, Wheat, MessageCircle, Wallet } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import photo from "@/assets/grupo-iglesia.jpg.asset.json";
@@ -8,9 +8,9 @@ import film from "@/assets/grupo-misericordia.mp4.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "Grupo de misericordia | Alimento y amor para compartir" },
-    { name: "description", content: "Conoce al Grupo de misericordia de la iglesia catedral. Compartimos alimento y amor en las calles, hospitales y centros de ancianos. Colabora con alimentos." },
+    { name: "description", content: "Conoce al Grupo de misericordia de la iglesia catedral. Compartimos alimento y amor en las calles, hospitales y centros de ancianos. Colabora con alimentos, aportes en dinero o apoyo voluntario." },
     { property: "og:title", content: "Grupo de misericordia | Alimento y amor" },
-    { property: "og:description", content: "La fe se hace acción. Conoce nuestra misión y cómo colaborar con alimentos." },
+    { property: "og:description", content: "La fe se hace acción. Conoce nuestra misión y cómo colaborar con alimentos, dinero o tu tiempo." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -53,11 +53,32 @@ function Index() {
         <article className="mission-card"><span className="card-icon"><Users size={28} /></span><span className="card-number">03</span><h3>Con nuestros mayores</h3><p>Visitamos centros de ancianos para escuchar, acompañar y compartir cariño.</p><div className="card-bottom">ESCUCHA Y CARIÑO <ArrowUpRight size={20} /></div></article>
       </div></div></section>
 
-      <section id="colaborar" className="donation-section section-wrap"><div className="donation-copy"><span className="eyebrow">TU AYUDA SE CONVIERTE EN AMOR</span><h2>Hay un lugar para<br />tu generosidad.</h2><p>Un alimento que compartes puede llegar a la mesa de alguien que lo necesita. Súmate a esta misión con lo que esté a tu alcance.</p><button className="button primary-button" onClick={() => setDonationOpen(true)}>Cómo donar alimentos <ArrowUpRight size={19} /></button></div><div className="donation-options"><div><span className="option-icon"><Wheat size={25} /></span><div><h3>Comparte alimentos</h3><p>Los alimentos no perecederos son una forma de ayudar. Coordina con el grupo qué se necesita.</p></div></div><div><span className="option-icon"><HandHeart size={25} /></span><div><h3>Comparte tu tiempo</h3><p>Tu compañía y tus manos también pueden ser parte de esta labor.</p></div></div><div><span className="option-icon"><PackageCheck size={25} /></span><div><h3>Comparte nuestra misión</h3><p>Invita a otras personas a conocer el grupo y multiplicar la solidaridad.</p></div></div></div></section>
+      <section id="colaborar" className="donation-section section-wrap"><div className="donation-copy"><span className="eyebrow">TU AYUDA SE CONVIERTE EN AMOR</span><h2>Hay un lugar para<br />tu generosidad.</h2><p>Puedes compartir alimentos, hacer un aporte en dinero o sumarte como voluntario. Cada forma de ayudar puede hacer una diferencia.</p><button className="button primary-button" onClick={() => setDonationOpen(true)}>Cómo colaborar <ArrowUpRight size={19} /></button></div><div className="donation-options"><div><span className="option-icon"><Wheat size={25} /></span><div><h3>Comparte alimentos</h3><p>Los alimentos no perecederos son una forma de ayudar. Coordina con el grupo qué se necesita.</p></div></div><div><span className="option-icon"><HandHeart size={25} /></span><div><h3>Comparte tu tiempo</h3><p>Tu compañía y tus manos también pueden ser parte de esta labor.</p></div></div><div><span className="option-icon"><Wallet size={25} /></span><div><h3>Comparte un aporte</h3><p>También puedes colaborar con dinero. Coordina directamente con el grupo cómo realizar tu ayuda.</p></div></div></div></section>
 
       <section className="quote-section"><Heart size={25} /><blockquote>La misericordia se hace visible<br />cuando el amor se convierte en acción.</blockquote><span>NUESTRO COMPROMISO, CADA DÍA</span></section>
       <Dialog open={videoOpen} onOpenChange={setVideoOpen}><DialogContent className="video-dialog"><DialogTitle>Conoce al Grupo de misericordia</DialogTitle><DialogDescription>Un encuentro con nuestra comunidad y nuestra misión.</DialogDescription>{videoOpen && <video src={film.url} poster={photo.url} controls playsInline preload="none" className="group-video" aria-label="Video del Grupo de misericordia" />}</DialogContent></Dialog>
-      <Dialog open={donationOpen} onOpenChange={setDonationOpen}><DialogContent className="donation-dialog"><span className="card-icon"><HandHeart size={28} /></span><DialogTitle>Gracias por querer compartir</DialogTitle><DialogDescription>Antes de preparar tu aporte, coordina con el Grupo de misericordia de la iglesia catedral.</DialogDescription><ol className="donation-steps"><li><strong>Consulta qué alimentos se necesitan.</strong><p>Las necesidades pueden cambiar en cada salida.</p></li><li><strong>Revisa que estén en buen estado.</strong><p>Para alimentos envasados, verifica que estén cerrados y vigentes.</p></li><li><strong>Acuerda la entrega con el grupo.</strong><p>Confirma el lugar y el horario antes de llevar tu donación.</p></li></ol><a className="button primary-button" href="https://wa.me/56931822797?text=Hola%2C%20quiero%20colaborar%20con%20alimentos%20para%20el%20Grupo%20de%20misericordia." target="_blank" rel="noopener noreferrer"><MessageCircle size={19} /> Coordinar por WhatsApp <ArrowUpRight size={17} /></a><p className="contact-pending">Escríbenos al +56 9 3182 2797. Gracias por ser parte de esta misión.</p></DialogContent></Dialog>
+      <Dialog open={donationOpen} onOpenChange={setDonationOpen}>
+        <DialogContent className="donation-dialog">
+          <span className="card-icon"><HandHeart size={28} /></span>
+          <DialogTitle>Hay muchas formas de ayudar</DialogTitle>
+          <DialogDescription>Elige cómo quieres colaborar con el Grupo de misericordia. Coordinamos cada aporte por WhatsApp.</DialogDescription>
+          <div className="collaboration-choices">
+            <article className="collaboration-choice">
+              <span className="option-icon"><Wheat size={24} /></span>
+              <div><h3>Donar alimentos</h3><p>Consulta qué alimentos se necesitan y acuerda el lugar y horario de entrega. Revisa que estén en buen estado y vigentes.</p><a className="text-link" href="https://wa.me/56931822797?text=Hola%2C%20quiero%20donar%20alimentos%20al%20Grupo%20de%20misericordia.%20%C2%BFC%C3%B3mo%20puedo%20ayudar%3F" target="_blank" rel="noopener noreferrer">Coordinar donación de alimentos <ArrowUpRight size={16} /></a></div>
+            </article>
+            <article className="collaboration-choice">
+              <span className="option-icon"><Wallet size={24} /></span>
+              <div><h3>Aportar dinero</h3><p>Escríbenos para conocer cómo realizar un aporte económico. Confirma directamente con el grupo los datos y el destino de tu ayuda antes de transferir.</p><a className="text-link" href="https://wa.me/56931822797?text=Hola%2C%20quiero%20hacer%20un%20aporte%20en%20dinero%20al%20Grupo%20de%20misericordia.%20%C2%BFC%C3%B3mo%20puedo%20colaborar%3F" target="_blank" rel="noopener noreferrer">Coordinar aporte en dinero <ArrowUpRight size={16} /></a></div>
+            </article>
+            <article className="collaboration-choice">
+              <span className="option-icon"><Users size={24} /></span>
+              <div><h3>Ser voluntario</h3><p>Comparte tu tiempo y tus ganas de servir. Cuéntanos tu disponibilidad para conocer las actividades y cómo puedes sumarte.</p><a className="text-link" href="https://wa.me/56931822797?text=Hola%2C%20quiero%20sumarme%20como%20voluntario%20al%20Grupo%20de%20misericordia.%20%C2%BFC%C3%B3mo%20puedo%20participar%3F" target="_blank" rel="noopener noreferrer">Coordinar apoyo voluntario <ArrowUpRight size={16} /></a></div>
+            </article>
+          </div>
+          <p className="contact-pending"><MessageCircle size={17} /> Escríbenos al +56 9 3182 2797. Cada gesto cuenta.</p>
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }
