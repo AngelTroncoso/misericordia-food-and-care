@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import photo from "@/assets/grupo-iglesia.jpg.asset.json";
+
+const photoUrl = "/misericordia.jpeg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -80,7 +81,7 @@ function Index() {
           <div className="tiny-cross">✦</div>
           <img
             className="hero-photo"
-            src={photo.url}
+            src={photoUrl}
             alt="Integrantes del Grupo de misericordia reunidos en la iglesia"
             fetchPriority="high"
             onError={(event) => {
@@ -266,7 +267,7 @@ function Index() {
           {videoOpen && (
             <video
               src="/grupo-misericordia.mp4"
-              poster={photo.url}
+              poster={photoUrl}
               controls
               playsInline
               preload="none"
