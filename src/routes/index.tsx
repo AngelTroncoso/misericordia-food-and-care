@@ -16,7 +16,6 @@ import {
 import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import photo from "@/assets/grupo-iglesia.jpg.asset.json";
-import film from "@/assets/grupo-misericordia.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -266,7 +265,7 @@ function Index() {
           </DialogDescription>
           {videoOpen && (
             <video
-              src={film.url}
+              src="/grupo-misericordia.mp4"
               poster={photo.url}
               controls
               playsInline
